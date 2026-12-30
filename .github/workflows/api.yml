@@ -1,0 +1,11 @@
+name: check-api
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install gradio_client
+      - run: |
+          python -c "import os; from gradio_client import Client; Client('LEXEI/ltx-2-3-studio', token=os.environ['HF_TOKEN']).view_api()"
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
